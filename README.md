@@ -1,6 +1,10 @@
+<img width="3456" height="4006" alt="maliyet-analizi" src="https://github.com/user-attachments/assets/15cceb83-913e-4d5e-8bab-bf730223c8dd" />
+<img width="767" height="1181" alt="plan-gorunum" src="https://github.com/user-attachments/assets/4807b288-8438-41c1-83bd-12a75565c2c0" />
+<img width="1416" height="1483" alt="izometrik-gorunum (1)" src="https://github.com/user-attachments/assets/0736d046-f38c-4199-9af7-a22c691d5186" />
+
 # 🏗️ Depo Tasarım Uygulaması
 
-Çelik depo tasarımı ve maliyet hesaplama web uygulaması. 3D görselleştirme, detaylı maliyet analizi ve özelleştirilebilir yapı seçenekleri sunar.
+epo tasarımı ve maliyet hesaplama web uygulaması. 3D görselleştirme, detaylı maliyet analizi ve özelleştirilebilir yapı seçenekleri sunar.
 
 ## ✨ Özellikler
 
