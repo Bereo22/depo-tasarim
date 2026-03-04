@@ -193,4 +193,3 @@ Sorularınız için Issue açabilirsiniz.
 ---
 
 ⭐ Projeyi beğendiyseniz yıldız vermeyi unutmayın!
-
