@@ -19,6 +19,28 @@
   - Yatay bağlantı profilleri
   - Kapı ve pencere seçenekleri
 
+## 📸 Ekran Görüntüleri
+
+<div align="center">
+
+### 3D İzometrik Görünüm
+<img width="700" alt="izometrik-gorunum" src="https://github.com/user-attachments/assets/0736d046-f38c-4199-9af7-a22c691d5186" />
+<p><i>Deponun 3 boyutlu görselleştirmesi - Köşebentler, çatı makası ve lente beton detayları</i></p>
+
+---
+
+### Kuşbakışı Plan Görünümü
+<img width="700" alt="plan-gorunum" src="https://github.com/user-attachments/assets/4807b288-8438-41c1-83bd-12a75565c2c0" />
+<p><i>Yukarıdan görünüm - Direk konumları ve ölçüler</i></p>
+
+---
+
+### Maliyet Analizi
+<img width="700" alt="maliyet-analizi" src="https://github.com/user-attachments/assets/15cceb83-913e-4d5e-8bab-bf730223c8dd" />
+<p><i>Detaylı malzeme listesi ve maliyet hesaplaması</i></p>
+
+</div>
+
 ## 🚀 Kurulum
 
 ### Gereksinimler
@@ -30,7 +52,7 @@
 
 ```bash
 # Projeyi klonlayın
-git clone https://github.com/YOUR-USERNAME/depo-tasarim.git
+git clone https://github.com/Bereo22/depo-tasarim.git
 cd depo-tasarim
 
 # Virtual environment oluşturun
