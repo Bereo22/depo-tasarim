@@ -1,0 +1,174 @@
+# 🏗️ Depo Tasarım Uygulaması
+
+Çelik depo tasarımı ve maliyet hesaplama web uygulaması. 3D görselleştirme, detaylı maliyet analizi ve özelleştirilebilir yapı seçenekleri sunar.
+
+## ✨ Özellikler
+
+- 🏗️ **3D İzometrik Görünüm**: Matplotlib ile gerçek zamanlı 3D çizim
+- 📐 **Kuşbakışı Plan Görünümü**: Detaylı 2D plan çizimi
+- 💰 **Detaylı Maliyet Analizi**: Malzeme ve işçilik hesaplamaları
+- 🔧 **Köşebent Seçim Sistemi**: İnteraktif SVG panel ile seçilebilir aralıklar
+- 🧱 **Lente Beton Uygulama**: Özelleştirilebilir yükseklikte beton kalıp
+- 📊 **Çatı Makası Destek Sistemi**: Ayarlanabilir çatı yüksekliği ve destekleri
+- 📥 **PNG Export**: Tasarım görselleri ve maliyet listesini indirme
+- ⚙️ **Özelleştirilebilir Parametreler**: 
+  - Depo boyutları (en, boy, yükseklik)
+  - Direk aralıkları ve sayıları
+  - Panel tipleri ve renkleri
+  - NPI profil seçenekleri (80'lik, 100'lük, 120'lik)
+  - Yatay bağlantı profilleri
+  - Kapı ve pencere seçenekleri
+
+## 🚀 Kurulum
+
+### Gereksinimler
+
+- Python 3.8+
+- pip
+
+### Adımlar
+
+```bash
+# Projeyi klonlayın
+git clone https://github.com/YOUR-USERNAME/depo-tasarim.git
+cd depo-tasarim
+
+# Virtual environment oluşturun
+python -m venv venv
+
+# Virtual environment'ı aktif edin
+# Windows (PowerShell):
+.\venv\Scripts\Activate.ps1
+
+# Windows (CMD):
+.\venv\Scripts\activate.bat
+
+# Linux/Mac:
+source venv/bin/activate
+
+# Bağımlılıkları yükleyin
+pip install -r requirements.txt
+```
+
+## 💻 Çalıştırma
+
+```bash
+# Sunucuyu başlatın
+python main.py
+```
+
+Tarayıcınızda açın: **http://localhost:8000**
+
+## 📋 Kullanım
+
+1. **Depo Bilgilerini Girin**:
+   - Depo tipi (Açık/Kapalı)
+   - Boyutlar (En, Boy, Yükseklik)
+   - Direk aralığı
+
+2. **Ara Direk Seçenekleri**:
+   - Ön ve arka ara direk sayıları
+   - Otomatik veya manuel aralık hesaplama
+
+3. **Panel ve Profil Seçimi**:
+   - Panel tipi (Sandviç, Trapez)
+   - Panel rengi
+   - NPI profil boyutu
+   - Yatay bağlantı aralığı
+
+4. **Köşebent ve Lente Beton** (Opsiyonel):
+   - İnteraktif panelden aralıkları seçin
+   - Lente beton yüksekliğini ayarlayın
+
+5. **Hesapla ve İndir**:
+   - "Hesapla" butonuna tıklayın
+   - İzometrik ve plan görünümlerini görüntüleyin
+   - Maliyet analizini inceleyin
+   - PNG olarak indirin
+
+## 🛠️ Teknolojiler
+
+### Backend
+- **FastAPI**: Modern, hızlı web framework
+- **Pydantic**: Veri doğrulama ve ayarlar yönetimi
+- **Matplotlib**: 3D ve 2D görselleştirme
+- **NumPy**: Matematiksel hesaplamalar
+
+### Frontend
+- **Vanilla JavaScript**: Hafif ve performanslı
+- **HTML5 & CSS3**: Modern UI/UX
+- **SVG**: İnteraktif seçim panelleri
+- **html2canvas**: PNG export
+
+## 📁 Proje Yapısı
+
+```
+depo-tasarim/
+├── main.py                      # FastAPI sunucu ve API endpoint'leri
+├── models.py                    # Pydantic veri modelleri
+├── requirements.txt             # Python bağımlılıkları
+├── services/
+│   ├── calculator.py           # Maliyet hesaplama motoru
+│   └── designer.py             # 3D/2D çizim motoru
+├── static/
+│   ├── app.js                  # Ana frontend JavaScript
+│   ├── kosebent_selection.js   # Köşebent seçim paneli
+│   ├── lente_beton_selection.js # Lente beton seçim paneli
+│   ├── style.css               # Stil dosyası
+│   └── steel_interior.jpg      # Arka plan görseli
+├── templates/
+│   └── index.html              # Ana HTML şablonu
+└── README.md
+```
+
+## 🔧 API Endpoint'leri
+
+- `GET /` - Ana sayfa
+- `POST /api/hesapla` - Temel maliyet hesaplama
+- `POST /api/tam-rapor` - Detaylı rapor (3D görsel + maliyet)
+
+## 📊 Hesaplama Özellikleri
+
+- **Direk Hesaplama**: Optimum direk sayısı ve pozisyonları
+- **Panel Hesaplama**: Alan bazlı panel miktarı ve maliyeti
+- **Çatı Sistemi**: Petek kiriş ve NPI profil hesaplamaları
+- **Ara Bağlantılar**: Yatay profil uzunlukları ve sayıları
+- **Köşebent Sistemi**: Seçili aralıklara göre köşebent uzunlukları
+- **Lente Beton**: Görsel uygulama (maliyet hesabına dahil değil)
+
+## 🎨 Özelleştirme
+
+Fiyatları ve parametreleri `services/calculator.py` dosyasından güncelleyebilirsiniz:
+
+```python
+# Fiyat sabitleri
+DIREK_BIRIM_FIYAT = 850
+PANEL_M2_FIYAT = 1200
+NPI_METRE_FIYAT = 350
+# ... diğer fiyatlar
+```
+
+## 📝 Lisans
+
+MIT License - İstediğiniz gibi kullanabilir, değiştirebilir ve dağıtabilirsiniz.
+
+## 👨‍💻 Geliştirici
+
+Berkant - 2026
+
+## 🤝 Katkıda Bulunma
+
+1. Fork edin
+2. Feature branch oluşturun (`git checkout -b feature/yeniOzellik`)
+3. Değişikliklerinizi commit edin (`git commit -m 'Yeni özellik eklendi'`)
+4. Branch'inizi push edin (`git push origin feature/yeniOzellik`)
+5. Pull Request açın
+
+## 📞 Destek
+
+Sorularınız için Issue açabilirsiniz.
+
+---
+
+⭐ Projeyi beğendiyseniz yıldız vermeyi unutmayın!
+

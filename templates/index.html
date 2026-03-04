@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Çelik Konstrüksiyon Tasarım ve Maliyet Hesaplama</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Çelik Konstrüksiyon Tasarım Sistemi</h1>
+            <p class="subtitle">Otomatik Tasarım ve Maliyet Hesaplama</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Sol Panel - Form -->
+            <div class="left-panel">
+                <div class="form-card">
+                    <h2>Yapı Bilgileri</h2>
+                    <form id="calculationForm">
+                        
+                        <div class="form-group">
+                            <label for="yapi_tipi">Yapı Tipi</label>
+                            <select id="yapi_tipi" name="yapi_tipi" required>
+                                <option value="" disabled selected>Seçiniz...</option>
+                                <option value="samanlık">Samanlık</option>
+                                <option value="depo">Depo</option>
+                                <option value="ahır">Ahır</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="en">En (metre)</label>
+                                <input type="number" id="en" name="en" step="0.1" placeholder="Örn: 10" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="boy">Boy (metre)</label>
+                                <input type="number" id="boy" name="boy" step="0.1" placeholder="Örn: 20" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="yukseklik">Yükseklik (metre)</label>
+                                <input type="number" id="yukseklik" name="yukseklik" step="0.1" placeholder="Örn: 4" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="direk_sayisi">Direk Sayısı (bir yan) - opsiyonel</label>
+                                <input type="number" id="direk_sayisi" name="direk_sayisi" step="1" min="2" placeholder="Direk sayısı">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="direk_araligi">Direk Aralığı (metre) - opsiyonel</label>
+                            <input type="number" id="direk_araligi" name="direk_araligi" step="0.1" placeholder="Örn: 4">
+                            <small style="color: #666; font-size: 12px;">Direk sayısı VEYA direk aralığı girilmelidir</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cati_tipi">Çatı Tipi</label>
+                            <select id="cati_tipi" name="cati_tipi" required>
+                                <option value="" disabled selected>Seçiniz...</option>
+                                <option value="çift eğimli makas">Çift Eğimli Makas</option>
+                                <option value="tek eğimli">Tek Eğimli</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cati_egim_acisi">Çatı Eğim Açısı (derece)</label>
+                            <input type="number" id="cati_egim_acisi" name="cati_egim_acisi" step="1" placeholder="Örn: 15" min="0" max="45" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cati_sarkma_payi">Çatı Sarkma Payı (m)</label>
+                                <input type="number" id="cati_sarkma_payi" name="cati_sarkma_payi" step="0.1" placeholder="Örn: 0.5" min="0" value="0.5">
+                                <small style="color: #666; font-size: 11px;">Çatının kenarlardan dışarı sarkma mesafesi</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="cati_yatay_profil_araligi">Çatı Yatay Profil Aralığı (m)</label>
+                                <input type="number" id="cati_yatay_profil_araligi" name="cati_yatay_profil_araligi" step="0.1" placeholder="Örn: 1.0" min="0.1" value="1.0">
+                                <small style="color: #666; font-size: 11px;">Çatı yatay profillerinin aralarındaki mesafe</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="cati_yukseklik">Çatı Yüksekliği (m)</label>
+                                <input type="number" id="cati_yukseklik" name="cati_yukseklik" step="0.1" placeholder="Örn: 1.3" min="0.1" value="1.3">
+                                <small style="color: #666; font-size: 11px;">Direk bitişinden çatı tepe noktasına olan mesafe</small>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="on_direk_sayisi">Ön Ara Direk Sayısı</label>
+                                <input type="number" id="on_direk_sayisi" name="on_direk_sayisi" step="1" min="0" placeholder="0">
+                                <small style="color: #666; font-size: 11px;">0 = ara direk yok, sadece köşe direkleri</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="arka_direk_sayisi">Arka Ara Direk Sayısı</label>
+                                <input type="number" id="arka_direk_sayisi" name="arka_direk_sayisi" step="1" min="0" placeholder="0">
+                                <small style="color: #666; font-size: 11px;">0 = ara direk yok, sadece köşe direkleri</small>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="on_arka_direk_araligi">Ön/Arka Direk Aralığı (m) - opsiyonel</label>
+                            <input type="number" id="on_arka_direk_araligi" name="on_arka_direk_araligi" step="0.1" placeholder="Veya aralık girin">
+                            <small style="color: #666; font-size: 11px;">Sayı yerine aralık girebilirsiniz</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="depo_tipi">Depo Tipi</label>
+                            <select id="depo_tipi" name="depo_tipi" required>
+                                <option value="" disabled selected>Seçiniz...</option>
+                                <option value="kapalı">Kapalı (Ara bağlantılar ile)</option>
+                                <option value="açık">Açık (Ara bağlantı yok)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label id="ara_baglanti_mesafe_label" for="ara_baglanti_mesafesi">
+                                Ara Bağlantı Mesafesi - h (metre)
+                                <br><small style="color: #666; font-size: 12px;">Zeminden başlayarak bu mesafe ile yatay bağlantılar eklenecek (yeşil)</small>
+                            </label>
+                            <input type="number" id="ara_baglanti_mesafesi" name="ara_baglanti_mesafesi" step="0.1" placeholder="Örn: 2" min="0.5" required>
+                        </div>
+
+                        <!-- Köşebent Seçenekleri -->
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" id="kosebent_kullan" name="kosebent_kullan" checked style="width: auto;">
+                                <span>Köşebent Kullan</span>
+                            </label>
+                            <small style="color: #666; font-size: 11px;">Direkler arasında köşebent eklemek için işaretleyin</small>
+                        </div>
+
+                        <div id="kosebent_selection_panel" style="margin-top: 15px; padding: 15px; background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); border: 2px solid #667eea; border-radius: 12px; display: block;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <h4 style="margin: 0; color: #667eea; font-size: 16px;">Köşebent Yerleştirme Seçimi</h4>
+                                <div style="display: flex; gap: 8px;">
+                                    <button type="button" onclick="selectAllKosebent()" style="padding: 8px 16px; font-size: 13px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;">Tümünü Seç</button>
+                                    <button type="button" onclick="clearAllKosebent()" style="padding: 8px 16px; font-size: 13px; background: #dc3545; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;">Tümünü Kaldır</button>
+                                </div>
+                            </div>
+                            <p style="margin: 0 0 15px 0; color: #555; font-size: 12px;">Köşebent eklemek istediğiniz aralıkları tıklayarak seçin. Seçili aralıklar mor renkte görünecek.</p>
+                            <div style="display: flex; justify-content: center; align-items: center; overflow-x: auto; background: #1a252f; padding: 15px; border-radius: 8px;">
+                                <svg id="kosebentSvg"></svg>
+                            </div>
+                            <input type="hidden" id="kosebent_secili_araliklar" name="kosebent_secili_araliklar" value="{}">
+                        </div>
+
+                        <!-- Lente Beton Seçenekleri -->
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" id="lente_beton_kullan" name="lente_beton_kullan" style="width: auto;">
+                                <span>Lente Beton Kullan</span>
+                            </label>
+                            <small style="color: #666; font-size: 11px;">Direkler arasında lente beton eklemek için işaretleyin (sadece görsel, hesaplamaya dahil değil)</small>
+                        </div>
+
+                        <div id="lente_beton_yukseklik_group" class="form-group" style="display: none;">
+                            <label for="lente_beton_yukseklik">Lente Beton Yüksekliği (m)</label>
+                            <input type="number" id="lente_beton_yukseklik" name="lente_beton_yukseklik" step="0.1" placeholder="Örn: 0.5" min="0.1" value="0.5">
+                            <small style="color: #666; font-size: 11px;">Zeminden lente betonun üst seviyesine olan mesafe</small>
+                        </div>
+
+                        <div id="lente_beton_selection_panel" style="margin-top: 15px; padding: 15px; background: linear-gradient(135deg, #e91e6315 0%, #f5576c15 100%); border: 2px solid #e91e63; border-radius: 12px; display: none;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                <h4 style="margin: 0; color: #e91e63; font-size: 16px;">Lente Beton Seçimi</h4>
+                                <div style="display: flex; gap: 8px;">
+                                    <button type="button" onclick="selectAllLenteBeton()" style="padding: 8px 16px; font-size: 13px; background: #e91e63; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;">Tümünü Seç</button>
+                                    <button type="button" onclick="clearAllLenteBeton()" style="padding: 8px 16px; font-size: 13px; background: #dc3545; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;">Tümünü Kaldır</button>
+                                </div>
+                            </div>
+                            <p style="margin: 0 0 15px 0; color: #555; font-size: 12px;">Lente beton eklemek istediğiniz aralıkları tıklayarak seçin. Seçili aralıklar pembe renkte görünecek.</p>
+                            <div style="display: flex; justify-content: center; align-items: center; overflow-x: auto; background: #1a252f; padding: 15px; border-radius: 8px;">
+                                <svg id="lenteBetonSvg"></svg>
+                            </div>
+                            <input type="hidden" id="lente_beton_secili_araliklar" name="lente_beton_secili_araliklar" value="{}">
+                        </div>
+
+                        <h3 style="margin-top: 25px; color: #667eea;">Metal Profiller</h3>
+
+                        <div class="form-group">
+                            <label for="dikey_direk_profili">Dikey Direk Profili</label>
+                            <select id="dikey_direk_profili" name="dikey_direk_profili" required>
+                                <option value="" disabled selected>Seçiniz...</option>
+                                <option value="100x100 mm">100x100 mm</option>
+                                <option value="120x120 mm">120x120 mm</option>
+                                <option value="150x150 mm">150x150 mm</option>
+                                <option value="200x200 mm">200x200 mm</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="direk_birim_fiyat">Direk Birim Fiyat (₺/metre)</label>
+                            <input type="number" id="direk_birim_fiyat" name="direk_birim_fiyat" step="0.01" placeholder="₺/metre" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="yatay_baglanti_profili">Yatay Bağlantı Profili</label>
+                            <select id="yatay_baglanti_profili" name="yatay_baglanti_profili" required>
+                                <option value="" disabled selected>Seçiniz...</option>
+                                <option value="40x40 mm">40x40 mm</option>
+                                <option value="40x60 mm">40x60 mm</option>
+                                <option value="40x80 mm">40x80 mm</option>
+                                <option value="60x120 mm">60x120 mm</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="yatay_birim_fiyat">Yatay Birim Fiyat (₺/metre)</label>
+                            <input type="number" id="yatay_birim_fiyat" name="yatay_birim_fiyat" step="0.01" placeholder="₺/metre" required>
+                        </div>
+
+                        <div id="ara_baglanti_profil_group" style="display: block;">
+                            <div class="form-group">
+                                <label for="ara_baglanti_birim_fiyat">Ara Bağlantı Birim Fiyat (₺/metre)</label>
+                                <input type="number" id="ara_baglanti_birim_fiyat" name="ara_baglanti_birim_fiyat" step="0.01" placeholder="₺/metre">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="petek_kiris_profili">Petek Kiriş Profili (Çatı)</label>
+                            <select id="petek_kiris_profili" name="petek_kiris_profili" required>
+                                <option value="" disabled selected>Seçiniz...</option>
+                                <option value="100'lükten açma">100'lükten açma</option>
+                                <option value="120'likten açma">120'likten açma</option>
+                                <option value="140'likten açma">140'likten açma</option>
+                                <option value="160'lıktan açma">160'lıktan açma</option>
+                                <option value="180'likten açma">180'likten açma</option>
+                                <option value="200'lükten açma">200'lükten açma</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="petek_kiris_kg_6m">Petek Kiriş Ağırlık (kg/6m)</label>
+                                <input type="number" id="petek_kiris_kg_6m" name="petek_kiris_kg_6m" step="0.1" value="77.5" required>
+                                <small style="color: #666; font-size: 11px;">6m'lik bir petek kirişin ağırlığı</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="petek_kiris_birim_fiyat">Petek Kiriş Birim Fiyat (₺/kg)</label>
+                                <input type="number" id="petek_kiris_birim_fiyat" name="petek_kiris_birim_fiyat" step="0.01" placeholder="₺/kg" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="npi_profili">NPİ Profili (Çatı Destek)</label>
+                            <select id="npi_profili" name="npi_profili" required>
+                                <option value="" disabled selected>Seçiniz...</option>
+                                <option value="100'lük">100'lük</option>
+                                <option value="50'lik">50'lik</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="npi_kg_6m">NPİ Ağırlık (kg/6m)</label>
+                                <input type="number" id="npi_kg_6m" name="npi_kg_6m" step="0.1" value="50" required>
+                                <small style="color: #666; font-size: 11px;">6m'lik bir NPİ'nin ağırlığı</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="npi_birim_fiyat">NPİ Birim Fiyat (₺/kg)</label>
+                                <input type="number" id="npi_birim_fiyat" name="npi_birim_fiyat" step="0.01" placeholder="₺/kg" required>
+                            </div>
+                        </div>
+
+                        <h4 style="margin-top: 20px; color: #667eea; font-size: 16px;">Flanşlar</h4>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="flans_alt_boyutu">Alt Flanş - Zemin</label>
+                                <select id="flans_alt_boyutu" name="flans_alt_boyutu" required>
+                                    <option value="" disabled selected>Seçiniz...</option>
+                                    <option value="15x15 cm">15x15 cm</option>
+                                    <option value="20x20 cm">20x20 cm</option>
+                                    <option value="25x25 cm">25x25 cm</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="flans_alt_birim_fiyat">Alt Flanş Fiyat (₺/adet)</label>
+                                <input type="number" id="flans_alt_birim_fiyat" name="flans_alt_birim_fiyat" step="0.01" placeholder="₺/adet" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="flans_ust_boyutu">Üst Flanş - Direk Üstü</label>
+                                <select id="flans_ust_boyutu" name="flans_ust_boyutu" required>
+                                    <option value="" disabled selected>Seçiniz...</option>
+                                    <option value="15x15 cm">15x15 cm</option>
+                                    <option value="20x20 cm">20x20 cm</option>
+                                    <option value="25x25 cm">25x25 cm</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="flans_ust_birim_fiyat">Üst Flanş Fiyat (₺/adet)</label>
+                                <input type="number" id="flans_ust_birim_fiyat" name="flans_ust_birim_fiyat" step="0.01" placeholder="₺/adet" required>
+                            </div>
+                        </div>
+
+                        <h4 style="margin-top: 20px; color: #667eea; font-size: 16px;">Köşebent (Çapraz Destek)</h4>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="kosebent_profili">Köşebent Profili</label>
+                                <select id="kosebent_profili" name="kosebent_profili" required>
+                                    <option value="" disabled selected>Seçiniz...</option>
+                                    <option value="40x40 mm">40x40 mm</option>
+                                    <option value="50x50 mm">50x50 mm</option>
+                                    <option value="60x60 mm">60x60 mm</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="kosebent_kg_6m">Köşebent Ağırlık (kg/6m)</label>
+                                <input type="number" id="kosebent_kg_6m" name="kosebent_kg_6m" step="0.1" value="23" required>
+                                <small style="color: #666; font-size: 11px;">6m'lik bir köşebentin ağırlığı</small>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="kosebent_birim_fiyat">Köşebent Birim Fiyat (₺/kg)</label>
+                            <input type="number" id="kosebent_birim_fiyat" name="kosebent_birim_fiyat" step="0.01" placeholder="₺/kg" required>
+                        </div>
+                        <small style="color: #666; font-size: 12px;">Köşebentler hem "Açık" hem "Kapalı" depo tipinde kullanılır (çapraz destek)</small>
+
+                        <h3 style="margin-top: 25px; color: #667eea;">Çatı Kaplama</h3>
+
+                        <div class="form-group">
+                            <label for="cati_kaplama_tipi">Çatı Kaplama Tipi</label>
+                            <select id="cati_kaplama_tipi" name="cati_kaplama_tipi" required>
+                                <option value="" disabled selected>Seçiniz...</option>
+                                <option value="sandwich panel">Sandwich Panel</option>
+                                <option value="saç kaplama">Saç Kaplama</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="panel_birim_fiyat">Kaplama Birim Fiyat (₺/m²)</label>
+                            <input type="number" id="panel_birim_fiyat" name="panel_birim_fiyat" step="0.01" placeholder="₺/m²" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="panel_kalinlik">Kaplama Kalınlık (mm)</label>
+                            <input type="number" id="panel_kalinlik" name="panel_kalinlik" step="1" placeholder="mm" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="mahya_birim_fiyat">Mahya Birim Fiyat (₺/adet)</label>
+                            <input type="number" id="mahya_birim_fiyat" name="mahya_birim_fiyat" step="0.01" placeholder="₺/adet" required>
+                            <small style="color: #666; font-size: 11px;">Çatı tepe profili - her 1m panel kesişimi için 1 mahya (Boy: {boy}m = {boy} adet)</small>
+                        </div>
+
+                        <h3 style="margin-top: 25px; color: #667eea;">Diğer Malzemeler</h3>
+
+                        <h4 style="margin-top: 15px; color: #667eea; font-size: 14px;">Vidalar ve Bağlantı</h4>
+
+                        <div class="form-group">
+                            <label for="vida_birim_fiyat">Vida Birim Fiyat (₺/adet)</label>
+                            <input type="number" id="vida_birim_fiyat" name="vida_birim_fiyat" step="0.01" placeholder="₺/adet" required>
+                        </div>
+
+                        <h4 style="margin-top: 15px; color: #667eea; font-size: 14px;">Boya ve İşlem Malzemeleri</h4>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="antipas_birim_fiyat">Antipas (₺/teneke)</label>
+                                <input type="number" id="antipas_birim_fiyat" name="antipas_birim_fiyat" step="0.01" placeholder="₺/teneke" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="tiner_birim_fiyat">Tiner (₺/teneke)</label>
+                                <input type="number" id="tiner_birim_fiyat" name="tiner_birim_fiyat" step="0.01" placeholder="₺/teneke" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="boya_birim_fiyat">Boya (₺/teneke)</label>
+                                <input type="number" id="boya_birim_fiyat" name="boya_birim_fiyat" step="0.01" placeholder="₺/teneke" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="elektrot_birim_fiyat">Elektrot (₺/paket)</label>
+                                <input type="number" id="elektrot_birim_fiyat" name="elektrot_birim_fiyat" step="0.01" placeholder="₺/paket" required>
+                            </div>
+                        </div>
+
+                        <h4 style="margin-top: 15px; color: #667eea; font-size: 14px;">Sabit Malzemeler</h4>
+                        <small style="color: #666; font-size: 12px;">Her inşaat için sabit: 4 Saplı Rulo, 10 Parmak Rulo, 1 Kutu Spiral Taş</small>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="sapli_rulo_birim_fiyat">Saplı Rulo (₺/adet)</label>
+                                <input type="number" id="sapli_rulo_birim_fiyat" name="sapli_rulo_birim_fiyat" step="0.01" placeholder="₺/adet" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="parmak_rulo_birim_fiyat">Parmak Rulo Ucu (₺/adet)</label>
+                                <input type="number" id="parmak_rulo_birim_fiyat" name="parmak_rulo_birim_fiyat" step="0.01" placeholder="₺/adet" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="spiral_tas_birim_fiyat">Spiral Taş (₺/kutu)</label>
+                            <input type="number" id="spiral_tas_birim_fiyat" name="spiral_tas_birim_fiyat" step="0.01" placeholder="₺/kutu" required>
+                        </div>
+
+                        <h3 style="margin-top: 25px; color: #667eea;">Fiyatlandırma</h3>
+                        
+                        <div class="form-group">
+                            <label for="iscilik_yuzdesi">İşçilik Oranı (%)</label>
+                            <input type="number" id="iscilik_yuzdesi" name="iscilik_yuzdesi" step="0.1" min="0" max="100" placeholder="Örn: 50" required>
+                            <small style="color: #666; font-size: 11px;">KDV dahil malzeme tutarı üzerinden hesaplanır. KDV %20 otomatik eklenir.</small>
+                        </div>
+
+                        <button type="submit" class="btn-calculate">
+                            <span id="btnText">Hesapla ve Tasarla</span>
+                            <span id="btnLoader" class="loader" style="display: none;"></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Sağ Panel - Görseller -->
+            <div class="right-panel">
+                <div id="designContainer" class="design-container">
+                    <div class="placeholder">
+                        <div class="placeholder-icon">▦</div>
+                        <h3>Tasarım Görselleri</h3>
+                        <p>Soldaki formu doldurup "Hesapla ve Tasarla" butonuna basın.<br>Tasarım görselleri burada görünecek.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alt Panel - Maliyet Listesi -->
+        <div id="costContainer" class="cost-container" style="display: none;">
+            <h2>Maliyet Analizi</h2>
+            <div id="costContent"></div>
+        </div>
+    </div>
+
+    <script src="/static/kosebent_selection.js"></script>
+    <script src="/static/lente_beton_selection.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
+
